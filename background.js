@@ -2,6 +2,8 @@
 (() => {
   const GLYPHS = ['#', 'S', '%', '?', '0', 'u', 'i'];
   const CELL_W = 10, CELL_H = 9, PAD = 6, REACH = 148, QUIET = 0.75;
+  const HOVER_SPEED = 7; // pattern speed while the cursor is on the page
+  const WAKE_SPEED = 2;  // how quickly glyphs react and settle
   const AMBIENT = [0.02, 0.034, 0.052, 0.072, 0.096, 0.122, 0.152, 0.184, 0.218, 0.25];
   const ACCENT = [0.14, 0.21, 0.28, 0.35, 0.42, 0.49, 0.56, 0.62];
 
@@ -40,7 +42,7 @@
     step(dt) { this.v += ((this.to - this.x) * k - this.v * c) / m * dt; this.x += this.v * dt; },
     jump(n) { this.x = this.to = n; this.v = 0; }
   });
-  const sx = spring(0, 175, 16, 0.55), sy = spring(0, 175, 16, 0.55), on = spring(0, 140, 19, 0.6);
+  const sx = spring(0, 350, 24, 0.55), sy = spring(0, 350, 24, 0.55), on = spring(0, 140, 19, 0.6);
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const atlas = document.createElement('canvas');
@@ -84,9 +86,9 @@
     if (now - last < 16) { raf = requestAnimationFrame(draw); return; }
     last = now;
     const reduced = still.matches;
-    if (!reduced) time += dt;
-    const t = time;
     sx.step(dt); sy.step(dt); on.step(dt);
+    if (!reduced) time += dt * (1 + (HOVER_SPEED - 1) * clamp(on.x, 0, 1));
+    const t = time;
 
     const speed = Math.hypot(sx.v, sy.v), fast = Math.min(1, speed / 950);
     const ux = speed > 12 ? sx.v / speed : 1, uy = speed > 12 ? sy.v / speed : 0;
@@ -143,8 +145,8 @@
           const up = target > q;
           const k = up ? 175 + hash[i] * 55 : 34 + hash[i] * 22;
           const d = up ? 12.5 + hash[i] * 2.5 : 9.5 + hash[i] * 3;
-          s += ((target - q) * k - s * d) * dt;
-          q += s * dt;
+          s += ((target - q) * k - s * d) * dt * WAKE_SPEED;
+          q += s * dt * WAKE_SPEED;
           if (q < 0) { q = 0; s = Math.max(0, s); }
           q = Math.min(q, 1.24);
           if (!target && q < 0.004 && Math.abs(s) < 0.004) q = s = 0; else hot = true;
