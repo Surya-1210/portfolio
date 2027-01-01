@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Surya</title>
+<meta name="description" content="Surya, computer science student and software developer.">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Surya</a><nav aria-label="Main"><a href="index.html">Home</a><a href="resume.html">Resume</a><a href="contact.html" aria-current="page">Contact</a></nav></div></header>
+<main class="wrap">
+<h1>Contact</h1>
+<p>For internships, placements or developer roles, send me a message.</p>
+<p>Email: [you@example.com]<br>GitHub: [your GitHub link]<br>LinkedIn: [your LinkedIn link]</p>
+<form id="form">
+<label>Full name<input name="name" autocomplete="name" required minlength="2" maxlength="150"></label>
+<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+<label>Subject<input name="subject" required minlength="3" maxlength="150"></label>
+<label>Message<textarea name="message" rows="6" required minlength="10" maxlength="4000"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+<button class="button solid">Send message</button>
+<p id="status" role="status"></p>
+</form>
+<script src="contact.js"></script>
+</main>
+<footer><div class="wrap">&copy; 2027 Surya</div></footer>
+<script src="background.js" defer></script>
+</body>
+</html>
